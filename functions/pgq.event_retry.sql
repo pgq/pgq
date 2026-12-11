@@ -42,7 +42,7 @@ exception
     when unique_violation then
         return 0;
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = pg_catalog, pg_temp;
 
 
 create or replace function pgq.event_retry(
@@ -74,5 +74,5 @@ begin
     new_retry := current_timestamp + ((x_retry_seconds::text || ' seconds')::interval);
     return pgq.event_retry(x_batch_id, x_event_id, new_retry);
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = pg_catalog, pg_temp;
 
