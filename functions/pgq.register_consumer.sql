@@ -24,7 +24,7 @@ returns integer as $$
 begin
     return pgq.register_consumer_at(x_queue_name, x_consumer_id, NULL);
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = pg_catalog, pg_temp;
 
 
 create or replace function pgq.register_consumer_at(
@@ -124,6 +124,6 @@ begin
         values (x_queue_id, x_consumer_id, last_tick);
     return 1;
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = pg_catalog, pg_temp;
 
 

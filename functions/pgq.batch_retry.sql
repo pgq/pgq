@@ -48,6 +48,6 @@ begin
     GET DIAGNOSTICS _cnt = ROW_COUNT;
     return _cnt;
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = pg_catalog, pg_temp;
 
 

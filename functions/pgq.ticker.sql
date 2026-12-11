@@ -31,7 +31,7 @@ begin
 
     return i_tick_id;
 end;
-$$ language plpgsql security definer; -- unsure about access
+$$ language plpgsql security definer set search_path = pg_catalog, pg_temp; -- unsure about access
 
 
 create or replace function pgq.ticker(i_queue_name text)
@@ -133,7 +133,7 @@ begin
 
     return currval(q.queue_tick_seq);
 end;
-$$ language plpgsql security definer; -- unsure about access
+$$ language plpgsql security definer set search_path = pg_catalog, pg_temp; -- unsure about access
 
 create or replace function pgq.ticker() returns bigint as $$
 -- ----------------------------------------------------------------------
@@ -161,5 +161,5 @@ begin
     end loop;
     return res;
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = pg_catalog, pg_temp;
 

@@ -74,5 +74,5 @@ begin
     end if;
 
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = pg_catalog, pg_temp;
 

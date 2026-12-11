@@ -55,7 +55,7 @@ begin
 
     return 1;
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = pg_catalog, pg_temp;
 
 
 create or replace function pgq._grant_perms_from(src_schema text, src_table text, dst_schema text, dst_table text)
