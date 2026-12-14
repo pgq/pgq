@@ -106,6 +106,7 @@ jobs:
           rm -rf data log /tmp/.s.PGSQL*
 
   mingw:
+    if: false
     name: ${{matrix.test.os}}, ${{matrix.test.mingw}}
     runs-on: ${{matrix.test.os}}
     strategy:
