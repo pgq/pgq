@@ -130,7 +130,7 @@ jobs:
             mingw-w64-${{matrix.test.arch}}-libxml2 \
             mingw-w64-${{matrix.test.arch}}-libxslt \
             mingw-w64-${{matrix.test.arch}}-gettext \
-            mingw-w64-${{matrix.test.arch}}-postgresql
+            mingw-w64-clang-${{matrix.test.arch}}-postgresql
           # Workaround to find <libintl.h>
           INCDIR=$(pg_config --includedir)
           PG_CPPFLAGS="-I${INCDIR}"
